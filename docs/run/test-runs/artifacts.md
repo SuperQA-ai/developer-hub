@@ -32,7 +32,7 @@ A full screen recording of the OmniQA AI Engine executing the test case inside t
 | AI completes all steps but assertion fails | The data returned by the app is wrong | Investigate the backend — the UI behaved correctly |
 | Video cuts off mid-execution | A Hard Stop step failed and terminated the run | Fix the Hard Stop step first before investigating later steps |
 
-:::note Video Retention
+:::note[Video Retention]
 Execution videos are retained per run and per test case for the full retention period configured in your account settings. Videos are not shared outside your organization.
 :::
 
@@ -66,7 +66,7 @@ Failure screenshots are automatically highlighted with a **red border and FAIL b
 | The before and after screenshots are identical | The AI's action had no effect on the UI | The click/input step may be targeting the wrong element |
 | A loading spinner visible at failure point | The page timed out waiting for a response | Investigate backend latency or increase the timeout threshold |
 
-:::tip Compare Runs Side by Side
+:::tip[Compare Runs Side by Side]
 Open two Test Run detail views in separate browser tabs and compare failure screenshots between a passing run and a failing run to immediately spot what changed in the UI.
 :::
 
@@ -96,6 +96,6 @@ Full execution logs capture everything happening beneath the surface during a te
 | A variable shows as `undefined` in the Variable Resolution Trace | An environment variable or test data value was not configured | Add the missing value in [Environment settings](/docs/configure/environment) or [Test Data](/docs/build/test-data) |
 | All network requests succeed but the test still fails | The failure is purely UI/assertion-based | Switch to the video or screenshots to find the visual cause |
 
-:::tip Start with Logs for Flaky Tests
+:::tip[Start with Logs for Flaky Tests]
 If a test case passes sometimes and fails other times without code changes, open the Network Requests log and compare a passing run against a failing run. Intermittent `503` or high response-time spikes often reveal the root cause of flakiness.
 :::

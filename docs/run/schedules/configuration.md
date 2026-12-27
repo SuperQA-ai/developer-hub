@@ -15,7 +15,7 @@ When setting up a schedule, you have full control over how tests execute and who
 | **Sequential** | Test cases execute one at a time, in the order defined in the Test Plan. Results are captured step-by-step. |
 | **Parallel** | All test cases execute simultaneously. Significantly reduces total run time for large suites. Best for independent tests. |
 
-:::tip When to use Parallel
+:::tip[When to use Parallel]
 Use **Parallel** mode for smoke tests and independent functional tests. Use **Sequential** when tests depend on shared state or a specific order of operations.
 :::
 

@@ -50,7 +50,7 @@ const config: Config = {
 
   future: {
     v4: true,
-    experimental_faster: false, // Disabled to avoid rspack panic issues
+    faster: false, // Disabled to avoid rspack panic issues
   },
 
   presets: [
@@ -58,6 +58,7 @@ const config: Config = {
       'classic',
       {
         docs: false,
+        blog: false,
         sitemap: {
           // changefreq: 'weekly',
           // priority: 0.5,

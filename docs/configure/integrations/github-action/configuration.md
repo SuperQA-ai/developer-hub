@@ -39,19 +39,54 @@ with:
   project_name: 'MyApplication'
 ```
 
-### test_run_name
+### test_plan_name
 
 - **Type**: String
 - **Required**: ✅ Yes
-- **Description**: Name of the test run to execute
+- **Description**: Name of the test plan to run
 - **Case Sensitive**: Yes
-- **Must Match**: Exact test run name in SuperQA project
+- **Must Match**: Exact test plan name in the SuperQA project
 
 **Example**:
 ```yaml
 with:
-  test_run_name: 'smoke-tests'
+  test_plan_name: 'smoke-tests'
 ```
+
+:::info
+Older workflows use `test_run_name`. It still works and means the same.
+:::
+
+### wait_for_result
+
+- **Type**: String
+- **Required**: ❌ No
+- **Default**: `false`
+- **Description**: Wait until the tests finish. The step then fails if any test fails.
+
+:::warning
+With `false`, the step only starts the tests. It turns green even if they fail later.
+:::
+
+**Example**:
+```yaml
+with:
+  wait_for_result: 'true'
+```
+
+### timeout_seconds
+
+- **Type**: String
+- **Required**: ❌ No
+- **Default**: `1800` (30 minutes)
+- **Description**: How long to wait for the result. Set the job's `timeout-minutes` higher than this.
+
+### environment_name
+
+- **Type**: String
+- **Required**: ❌ No
+- **Default**: The project's default environment
+- **Description**: SuperQA environment to test, such as `staging`
 
 ### base_url
 
@@ -72,7 +107,7 @@ with:
 ### test_result
 
 - **Type**: String
-- **Values**: `success` or `failure`
+- **Values**: `passed`, `failed`, `blocked`, `infrastructure_failed`, `timed_out` or `failure` when waiting; `initiated` when not waiting
 - **Description**: Overall test execution result
 - **Use Case**: Conditional workflow steps based on test results
 
@@ -84,10 +119,11 @@ with:
   with:
     api_key: ${{ secrets.SUPERQA_API_KEY }}
     project_name: 'MyProject'
-    test_run_name: 'ci-tests'
+    test_plan_name: 'ci-tests'
+    wait_for_result: 'true'
 
 - name: Handle Results
-  if: steps.superqa.outputs.test_result == 'success'
+  if: steps.superqa.outputs.test_result == 'passed'
   run: echo "Tests passed!"
 ```
 
@@ -117,7 +153,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyApplication'
-          test_run_name: 'ci-tests'
+          test_plan_name: 'ci-tests'
+          wait_for_result: 'true'
           base_url: 'https://app.superqa.ai'
       
       - name: Check Results
@@ -140,7 +177,8 @@ steps:
     with:
       api_key: ${{ secrets.SUPERQA_API_KEY }}
       project_name: ${{ env.SUPERQA_PROJECT }}
-      test_run_name: ${{ env.SUPERQA_TEST_RUN }}
+      test_plan_name: ${{ env.SUPERQA_TEST_RUN }}
+      wait_for_result: 'true'
 ```
 
 ## Conditional Execution
@@ -159,7 +197,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'production-tests'
+          test_plan_name: 'production-tests'
+          wait_for_result: 'true'
 ```
 
 ### Run Only on Pull Requests
@@ -174,7 +213,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'pr-tests'
+          test_plan_name: 'pr-tests'
+          wait_for_result: 'true'
 ```
 
 ### Skip on Draft PRs
@@ -189,7 +229,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'pr-tests'
+          test_plan_name: 'pr-tests'
+          wait_for_result: 'true'
 ```
 
 ## Timeout Configuration
@@ -206,7 +247,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'quick-tests'
+          test_plan_name: 'quick-tests'
+          wait_for_result: 'true'
 ```
 
 ## Retry Configuration
@@ -224,7 +266,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'flaky-tests'
+          test_plan_name: 'flaky-tests'
+          wait_for_result: 'true'
       
       - name: Retry on Failure
         if: steps.tests.outcome == 'failure'
@@ -232,7 +275,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'flaky-tests'
+          test_plan_name: 'flaky-tests'
+          wait_for_result: 'true'
 ```
 
 ## Best Practices
@@ -253,7 +297,8 @@ api_key: 'az-1234567890abcdef'  # Never hardcode!
 
 ✅ **Good**:
 ```yaml
-uses: superqa-ai/superqa-githubaction@v1
+uses: superqa-ai/superqa-githubaction@v1      # Newest reviewed 1.x release
+uses: superqa-ai/superqa-githubaction@v1.1.0  # Exactly this release
 ```
 
 ❌ **Avoid**:

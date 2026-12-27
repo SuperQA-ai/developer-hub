@@ -32,7 +32,7 @@ Before using the SuperQA GitHub Action, ensure you have:
 
 - **GitHub Repository**: With Actions enabled
 - **SuperQA Account**: With an active API key
-- **Test Configuration**: Project, test run, and environment set up in SuperQA
+- **Test Configuration**: Project, test plan, and environment set up in SuperQA
 
 ## Quick Start
 
@@ -54,7 +54,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'ci-tests'
+          test_plan_name: 'ci-tests'
+          wait_for_result: 'true'
 ```
 
 That's it! Your tests will run automatically on every push and pull request.
@@ -64,7 +65,11 @@ That's it! Your tests will run automatically on every push and pull request.
 1. **Trigger**: Workflow is triggered by configured event (push, PR, etc.)
 2. **Checkout**: Code is checked out (if needed)
 3. **Execute**: SuperQA Action runs your test suite
-4. **Results**: Test results determine workflow success/failure
+4. **Results**: With `wait_for_result: 'true'`, the step passes only when all tests pass
+
+:::note
+Without `wait_for_result: 'true'`, the step only starts the tests. It turns green as soon as SuperQA accepts them, even if they fail later.
+:::
 
 ## Inputs
 
@@ -72,14 +77,20 @@ That's it! Your tests will run automatically on every push and pull request.
 |-------|-------------|----------|---------|
 | `api_key` | SuperQA API key (starts with `az-`) | ✅ | - |
 | `project_name` | Project name in SuperQA | ✅ | - |
-| `test_run_name` | Test run name to execute | ✅ | - |
+| `test_plan_name` | Test plan to run | ✅ | - |
+| `wait_for_result` | Wait for the tests to finish and fail the step if they fail | ❌ | `false` |
+| `environment_name` | SuperQA environment, such as `staging` | ❌ | Project default |
 | `base_url` | SuperQA base URL | ❌ | `https://app.superqa.ai` |
 
 ## Outputs
 
 | Output | Description |
 |--------|-------------|
-| `test_result` | Test execution result (`success` or `failure`) |
+| `test_result` | `passed` or `failed` when waiting, `initiated` when not waiting |
+| `report_url` | Link to the results in SuperQA |
+| `passed_count` / `failed_count` | Number of passed and failed tests |
+
+The [Action's README](https://github.com/SuperQA-ai/superqa-githubaction#inputs) lists every input and output, including pull request protection and security scans.
 
 ## Use Cases
 

@@ -34,7 +34,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'ci-tests'
+          test_plan_name: 'ci-tests'
+          wait_for_result: 'true'
 ```
 
 ## Matrix Strategy for Multiple Test Suites
@@ -64,7 +65,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyApp'
-          test_run_name: ${{ matrix.test_suite }}
+          test_plan_name: ${{ matrix.test_suite }}
+          wait_for_result: 'true'
 ```
 
 ## Multi-Environment Testing
@@ -95,7 +97,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyApp-${{ matrix.environment }}'
-          test_run_name: ${{ matrix.test_suite }}
+          test_plan_name: ${{ matrix.test_suite }}
+          wait_for_result: 'true'
 ```
 
 ## Scheduled Testing
@@ -123,7 +126,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'nightly-regression'
+          test_plan_name: 'nightly-regression'
+          wait_for_result: 'true'
 ```
 
 ## Conditional Execution
@@ -148,7 +152,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'smoke-tests'
+          test_plan_name: 'smoke-tests'
+          wait_for_result: 'true'
   
   full-tests:
     runs-on: ubuntu-latest
@@ -159,7 +164,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'full-regression'
+          test_plan_name: 'full-regression'
+          wait_for_result: 'true'
 ```
 
 ## Sequential Test Execution
@@ -183,7 +189,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'smoke-tests'
+          test_plan_name: 'smoke-tests'
+          wait_for_result: 'true'
   
   integration-tests:
     runs-on: ubuntu-latest
@@ -195,7 +202,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'integration-tests'
+          test_plan_name: 'integration-tests'
+          wait_for_result: 'true'
   
   e2e-tests:
     runs-on: ubuntu-latest
@@ -207,7 +215,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'e2e-tests'
+          test_plan_name: 'e2e-tests'
+          wait_for_result: 'true'
 ```
 
 ## Integration with Other Actions
@@ -247,7 +256,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'e2e-tests'
+          test_plan_name: 'e2e-tests'
+          wait_for_result: 'true'
       
       - name: Deploy to Staging
         if: success()
@@ -277,16 +287,17 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'ci-tests'
+          test_plan_name: 'ci-tests'
+          wait_for_result: 'true'
       
       - name: Success Notification
-        if: steps.superqa.outputs.test_result == 'success'
+        if: steps.superqa.outputs.test_result == 'passed'
         run: |
           echo "✅ All tests passed!"
           # Add your notification logic here
       
       - name: Failure Notification
-        if: steps.superqa.outputs.test_result == 'failure'
+        if: always() && steps.superqa.outputs.test_result != 'passed'
         run: |
           echo "❌ Tests failed!"
           # Add your notification logic here
@@ -317,15 +328,16 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'pr-tests'
+          test_plan_name: 'pr-tests'
+          wait_for_result: 'true'
       
       - name: Comment on PR
         uses: actions/github-script@v7
         with:
           script: |
             const result = '${{ steps.superqa.outputs.test_result }}';
-            const emoji = result === 'success' ? '✅' : '❌';
-            const message = `${emoji} SuperQA Tests ${result === 'success' ? 'Passed' : 'Failed'}`;
+            const emoji = result === 'passed' ? '✅' : '❌';
+            const message = `${emoji} SuperQA Tests ${result === 'passed' ? 'Passed' : 'Failed'}`;
             
             github.rest.issues.createComment({
               issue_number: context.issue.number,
@@ -359,7 +371,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'flaky-tests'
+          test_plan_name: 'flaky-tests'
+          wait_for_result: 'true'
       
       - name: Retry on Failure
         if: steps.test1.outcome == 'failure'
@@ -367,7 +380,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'flaky-tests'
+          test_plan_name: 'flaky-tests'
+          wait_for_result: 'true'
 ```
 
 ## Manual Workflow Dispatch
@@ -384,8 +398,8 @@ on:
         description: 'SuperQA Project Name'
         required: true
         default: 'MyProject'
-      test_run_name:
-        description: 'Test Run Name'
+      test_plan_name:
+        description: 'Test Plan Name'
         required: true
         default: 'ci-tests'
 
@@ -400,7 +414,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: ${{ github.event.inputs.project_name }}
-          test_run_name: ${{ github.event.inputs.test_run_name }}
+          test_plan_name: ${{ github.event.inputs.test_plan_name }}
+          wait_for_result: 'true'
 ```
 
 ## Next Steps

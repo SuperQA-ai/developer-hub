@@ -1,6 +1,6 @@
 import React from "react";
 import AnnouncementBar from "@theme-original/AnnouncementBar";
-import { useHistory } from "react-router-dom";
+import { useHistory } from "@docusaurus/router";
 import { useThemeConfig } from "@docusaurus/theme-common";
 
 export default function AnnouncementBarWrapper(props) {

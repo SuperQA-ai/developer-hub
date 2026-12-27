@@ -28,7 +28,7 @@ The Release Confidence Score is computed from the outcome of all test cases in t
 | **Minor** | 10 | Minimal deduction — cosmetic/edge case |
 | **Trivial** | 5 | Near-zero deduction — safe to ship |
 
-:::tip Customize Your Quality Bar
+:::tip[Customize Your Quality Bar]
 You can adjust severity weights in **Configure → Severity Weights**. Higher weights on Critical/Blocker = stricter release gate. Lower weights = more relaxed threshold. Changes retroactively recalculate all historical scores.
 :::
 
@@ -91,7 +91,7 @@ The Release Confidence Score report surfaces all self-healing events that occurr
 | **Healed Selector** | What the AI found and used instead |
 | **Outcome** | Whether self-healing succeeded or ultimately failed |
 
-:::important Why Self-Healing Matters for Confidence
+:::important[Why Self-Healing Matters for Confidence]
 A test that passed only because of self-healing suggests the application's UI has drifted from what was originally recorded. These are flagged separately so you can update the test case to reflect the new UI state — preventing future brittleness.
 :::
 

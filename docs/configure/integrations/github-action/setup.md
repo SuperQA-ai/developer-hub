@@ -85,12 +85,13 @@ Create a workflow file to run SuperQA tests.
            with:
              api_key: ${{ secrets.SUPERQA_API_KEY }}
              project_name: 'MyProject'
-             test_run_name: 'ci-tests'
+             test_plan_name: 'ci-tests'
+             wait_for_result: 'true'
    ```
 
 3. **Customize Configuration**
    - Replace `'MyProject'` with your SuperQA project name
-   - Replace `'ci-tests'` with your test run name
+   - Replace `'ci-tests'` with your test plan name
    - Adjust triggers (`on:`) as needed
 
 4. **Commit and Push**
@@ -203,7 +204,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'staging-tests'
+          test_plan_name: 'staging-tests'
+          wait_for_result: 'true'
   
   test-production:
     runs-on: ubuntu-latest
@@ -213,7 +215,8 @@ jobs:
         with:
           api_key: ${{ secrets.SUPERQA_API_KEY }}
           project_name: 'MyProject'
-          test_run_name: 'production-tests'
+          test_plan_name: 'production-tests'
+          wait_for_result: 'true'
 ```
 
 ## Troubleshooting Setup
