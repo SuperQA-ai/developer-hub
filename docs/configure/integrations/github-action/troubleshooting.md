@@ -99,7 +99,7 @@ Common issues and solutions when using the SuperQA GitHub Action.
    - Ensure API key has access to the project
    - Verify project hasn't been deleted
 
-### Test Run Not Found
+### Test Plan Not Found
 
 **Symptoms:**
 - Error: `Test run 'TestRunName' not found`
@@ -107,13 +107,13 @@ Common issues and solutions when using the SuperQA GitHub Action.
 
 **Solutions:**
 
-1. **Verify Test Run Name**
-   - Check exact test run name in SuperQA
+1. **Verify Test Plan Name**
+   - Check exact test plan name in SuperQA
    - Test run names are case-sensitive
 
-2. **Ensure Test Run Exists in Project**
-   - Verify test run belongs to the specified project
-   - Check test run hasn't been deleted
+2. **Ensure Test Plan Exists in Project**
+   - Verify test plan belongs to the specified project
+   - Check test plan hasn't been deleted
 
 ### Workflow Timeout
 
@@ -137,7 +137,7 @@ Common issues and solutions when using the SuperQA GitHub Action.
    - Check for stuck or hanging tests
 
 3. **Split Long Test Suites**
-   - Break into smaller test runs
+   - Break into smaller test plans
    - Use matrix strategy for parallel execution
 
 ## Workflow Issues
@@ -244,7 +244,8 @@ Common issues and solutions when using the SuperQA GitHub Action.
      with:
        api_key: ${{ secrets.SUPERQA_API_KEY }}
        project_name: 'MyProject'
-       test_run_name: 'tests'
+       test_plan_name: 'tests'
+       wait_for_result: 'true'
    
    - name: Check Results
      run: echo "${{ steps.superqa.outputs.test_result }}"
@@ -258,9 +259,9 @@ Common issues and solutions when using the SuperQA GitHub Action.
 
 **Solutions:**
 
-1. **Verify Test Run**
-   - Check you're running the correct test run
-   - Verify test run configuration in SuperQA
+1. **Verify Test Plan**
+   - Check you're running the correct test plan
+   - Verify test plan configuration in SuperQA
 
 2. **Check Timing**
    - Ensure you're looking at the same execution
@@ -278,7 +279,8 @@ Add debug output to your workflow:
   with:
     api_key: ${{ secrets.SUPERQA_API_KEY }}
     project_name: 'MyProject'
-    test_run_name: 'ci-tests'
+    test_plan_name: 'ci-tests'
+    wait_for_result: 'true'
 
 - name: Debug Output
   if: always()

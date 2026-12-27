@@ -2,7 +2,7 @@ import React from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Link from "@docusaurus/Link";
 import DocCardList from "@theme/DocCardList";
-import { useCurrentSidebarCategory } from "@docusaurus/theme-common";
+import { useCurrentSidebarCategory } from "@docusaurus/plugin-content-docs/client";
 import styles from "./styles.module.scss";
 
 export default function Docs() {

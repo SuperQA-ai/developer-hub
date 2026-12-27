@@ -9,7 +9,7 @@ sidebar_class_name: menu__list-item--icon-release-runs
 
 A **Release Run** is the execution record produced when you manually trigger a **Release Plan** by clicking **Run Now**. It gives you the same step-by-step test case results, execution videos, screenshots, and logs as a [Test Run](/docs/run/test-runs) — but it is always linked to a specific **Release Plan milestone** rather than a recurring schedule.
 
-:::important Key Difference from Test Runs
+:::important[Key Difference from Test Runs]
 **Test Runs** can be triggered by a Schedule (automated, recurring) or manually from a Test Plan.  
 **Release Runs** are **always manual** — triggered by clicking **Run Now** directly from a Release Plan. There is no scheduling. You run it when you are ready to validate a release.
 :::

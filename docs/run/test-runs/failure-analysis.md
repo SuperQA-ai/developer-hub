@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Understanding Failed Status
 
-:::danger Failed Test Cases Require Immediate Attention
+:::danger[Failed Test Cases Require Immediate Attention]
 A test case marked **Failed** means at least one step did not meet its expected outcome. Failed rows are highlighted with a **red border** in the Test Case Status Table — look for the ❌ icon and the red `Failed` badge.
 :::
 

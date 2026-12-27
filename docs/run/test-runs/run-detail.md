@@ -33,7 +33,7 @@ From the Test Runs list, you can filter runs by:
 - **Date Range** — Focus on a specific time window
 - **Triggered By** — Filter manual vs. scheduled runs
 
-:::tip Triage Workflow
+:::tip[Triage Workflow]
 Set the **Status** filter to `Failed` to instantly see only runs that need attention. Combine with a **Date Range** filter to scope your triage to the most recent deployment window.
 :::
 
@@ -81,7 +81,7 @@ Click any test case row to expand its **step-level execution log**. For each ste
 | **Duration** | How long that specific step took to execute. |
 | **Error Message** | If the step failed, the exact error or mismatch reason is displayed here. |
 
-:::tip Hard vs. Soft Assertions
+:::tip[Hard vs. Soft Assertions]
 Steps marked as **Hard Stop** will terminate the test case immediately on failure. **Soft** steps log the failure and continue executing the remaining steps. You control this per step in the Test Case editor.
 :::
 
@@ -95,6 +95,6 @@ From any Test Run detail view, you can quickly verify fixes without leaving the 
 - **Re-Run Failed Only** — Re-execute only the test cases that failed, saving time when fixing specific issues.
 - **Re-Run Single Test Case** — Drill into one test case and trigger a targeted re-run.
 
-:::tip Re-Run Failed Tests Only
+:::tip[Re-Run Failed Tests Only]
 Use **Re-Run Failed Only** from the detail view to re-execute only failed test cases after you deploy a fix — no need to re-run the entire suite.
 :::

@@ -1,10 +1,7 @@
 /* To overwrite <DocCard> for generated index category cards */
 import React from "react";
 import clsx from "clsx";
-import {
-  useCurrentSidebarCategory,
-  filterDocCardListItems,
-} from "@docusaurus/theme-common";
+import { useCurrentSidebarCategory, filterDocCardListItems } from "@docusaurus/plugin-content-docs/client";
 import DocCard from "@theme/DocCard";
 import type { Props } from "@theme/DocCardList";
 import styles from "./styles.module.css";
